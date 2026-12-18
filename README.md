@@ -53,4 +53,4 @@ La página pide a Nager.Date los próximos festivos y selecciona los tres primer
 
 ## Uso de IA
 
-Opté por una web sencilla con las tecnologías de clase y autoricé la conexión entre GitHub y Vercel. Usé ChatGPT con Codex para generar el diseño y el código, probar la web, documentarla y publicarla.
+Hice algunos cambios en el código y retoqué el diseño de la agenda. Usé ChatGPT con Codex para generar el diseño y el código, probar la web, documentarla y publicarla.
