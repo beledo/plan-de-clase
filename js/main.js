@@ -167,3 +167,38 @@ plegar.addEventListener("click", function () {
   plegar.textContent = panel.hidden ? "Mostrar" : "Ocultar";
   plegar.setAttribute("aria-expanded", !panel.hidden);
 });
+
+// Nager.Date devuelve también festivos regionales. Solo usamos los nacionales.
+const estado = document.querySelector("#estado");
+const tabla = document.querySelector("table");
+const reintentar = document.querySelector("#reintentar");
+
+async function cargarFestivos() {
+  estado.textContent = "Consultando los próximos festivos…";
+  reintentar.hidden = true;
+  tabla.hidden = true;
+  try {
+    const respuesta = await fetch("https://date.nager.at/api/v3/NextPublicHolidays/ES");
+    if (!respuesta.ok) throw new Error("Error de servidor");
+
+    const datos = await respuesta.json();
+    const nacionales = datos.filter(dia => dia.global).slice(0, 3);
+    if (!nacionales.length) throw new Error("Sin festivos");
+
+    const cuerpo = tabla.querySelector("tbody");
+    cuerpo.replaceChildren();
+    nacionales.forEach(function (dia) {
+      const fila = cuerpo.insertRow();
+      fila.insertCell().textContent = mostrarFecha(dia.date);
+      fila.insertCell().textContent = dia.localName;
+    });
+    estado.textContent = "";
+    tabla.hidden = false;
+  } catch {
+    estado.textContent = "No se han podido cargar los festivos. Revisa la conexión e inténtalo de nuevo.";
+    reintentar.hidden = false;
+  }
+}
+
+reintentar.addEventListener("click", cargarFestivos);
+cargarFestivos();
