@@ -51,6 +51,6 @@ La página pide a Nager.Date los próximos festivos y selecciona los tres primer
 
 ![Aviso durante una prueba con un error de servidor simulado](assets/capturas/error.png)
 
-## Declaración Transparente de IA
+## Uso de IA
 
-Se utilizó ChatGPT con Codex para planificar la agenda, crear los bocetos y las ilustraciones, generar el código HTML, CSS y JavaScript, probar las funciones en el navegador, preparar las capturas y la documentación y configurar la publicación en GitHub y Vercel.
+Opté por una web sencilla con las tecnologías de clase y autoricé la conexión entre GitHub y Vercel. Usé ChatGPT con Codex para generar el diseño y el código, probar la web, documentarla y publicarla.
