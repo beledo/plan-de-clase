@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan de clase | Agenda de estudio</title>
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="ancho cabecera">
+      <div class="marca">
+        <img src="assets/logo.svg" alt="Cuaderno con una tarea marcada" width="40" height="40">
+        Plan de clase
+      </div>
+      <nav aria-label="Secciones de la agenda">
+        <a href="#tareas" aria-current="location">Tareas</a>
+        <a href="#nueva">Añadir</a>
+        <a href="#festivos">Festivos</a>
+      </nav>
+      <button id="tema" type="button">Modo oscuro</button>
+    </div>
+  </header>
+
+  <main class="ancho">
+    <div class="resumen">
+      <div>
+        <p id="hoy"></p>
+        <h1>Mi agenda</h1>
+        <p id="avance"></p>
+        <progress id="barra" value="0" max="1" aria-label="Progreso de tareas"></progress>
+      </div>
+      <img src="assets/agenda.svg" alt="">
+    </div>
+
+    <section id="tareas">
+      <h2>Mis tareas</h2>
+      <label for="buscar" class="solo-lector">Buscar por tarea o asignatura</label>
+      <input id="buscar" type="search" placeholder="Buscar por tarea o asignatura">
+      <div class="filtros" role="group" aria-label="Filtrar por estado">
+        <button data-estado="todas" aria-pressed="true">Todas</button>
+        <button data-estado="pendientes" aria-pressed="false">Pendientes</button>
+        <button data-estado="hechas" aria-pressed="false">Hechas</button>
+      </div>
+      <ul id="lista"></ul>
+      <p id="vacio" role="status"></p>
+    </section>
+
+    <section id="nueva">
+      <h2>Nueva tarea</h2>
+      <form id="formulario">
+        <label for="titulo">Tarea</label>
+        <input id="titulo" required minlength="3" maxlength="70" pattern=".*\S.*\S.*\S.*"
+               title="Escribe al menos tres caracteres sin contar espacios" placeholder="Ej. Repasar etiquetas HTML">
+        <label for="asignatura">Asignatura</label>
+        <select id="asignatura" required>
+          <option value="">Elige una asignatura</option>
+          <option>Lenguajes de marcas</option>
+          <option>Programación</option>
+          <option>Bases de datos</option>
+          <option>Sistemas informáticos</option>
+          <option>Inglés</option>
+          <option>Otra</option>
+        </select>
+        <label for="fecha">Fecha de entrega</label>
+        <input id="fecha" type="date" required>
+        <button class="principal" type="submit">+ Añadir tarea</button>
+      </form>
+      <p id="aviso" role="status"></p>
+    </section>
+
+    <section id="festivos">
+      <div class="fila">
+        <h2>Festivos nacionales</h2>
+        <button id="plegar" aria-expanded="true" aria-controls="panel">Ocultar</button>
+      </div>
+      <div id="panel">
+        <p id="estado" role="status"></p>
+        <button id="reintentar" hidden>Volver a intentar</button>
+        <table hidden>
+          <caption>Próximos días festivos en toda España</caption>
+          <thead>
+            <tr><th scope="col">Fecha</th><th scope="col">Festividad</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="ancho">Plan de clase · Tus tareas se guardan en este navegador.</footer>
+</body>
+</html>
