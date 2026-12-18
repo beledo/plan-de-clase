@@ -85,14 +85,44 @@ function crearFila(tarea) {
   lista.append(fila);
 }
 
+// Los filtros solo cambian la lista visible. El progreso siempre cuenta todas.
+const buscar = document.querySelector("#buscar");
+const filtros = document.querySelectorAll(".filtros button");
+let filtro = "todas";
+
+function cambiarFiltro(estado) {
+  filtro = estado;
+  filtros.forEach(function (boton) {
+    boton.setAttribute("aria-pressed", boton.dataset.estado === filtro);
+  });
+}
+
+buscar.addEventListener("input", mostrarTareas);
+filtros.forEach(function (boton) {
+  boton.addEventListener("click", function () {
+    cambiarFiltro(boton.dataset.estado);
+    mostrarTareas();
+  });
+});
+
 function mostrarTareas() {
   lista.replaceChildren();
-  tareas.forEach(crearFila);
+  const consulta = buscar.value.trim().toLowerCase();
+  const visibles = tareas.filter(function (tarea) {
+    const texto = (tarea.titulo + " " + tarea.asignatura).toLowerCase();
+    if (filtro === "pendientes" && tarea.hecha) return false;
+    if (filtro === "hechas" && !tarea.hecha) return false;
+    return texto.includes(consulta);
+  });
+  visibles.forEach(crearFila);
   const hechas = tareas.filter(tarea => tarea.hecha).length;
   barra.max = tareas.length || 1;
   barra.value = hechas;
   document.querySelector("#avance").textContent = hechas + " de " + tareas.length + " completadas";
-  document.querySelector("#vacio").textContent = tareas.length ? "" : "Añade una tarea para empezar.";
+  const vacio = document.querySelector("#vacio");
+  vacio.textContent = "";
+  if (visibles.length === 0) vacio.textContent = "No hay tareas con esos filtros.";
+  if (tareas.length === 0) vacio.textContent = "Añade una tarea para empezar.";
 }
 
 formulario.addEventListener("submit", function (evento) {
@@ -104,8 +134,36 @@ formulario.addEventListener("submit", function (evento) {
     hecha: false
   });
   formulario.reset();
+  buscar.value = "";
+  cambiarFiltro("todas");
   aviso.textContent = "Tarea añadida a la lista.";
   guardarTareas();
 });
 
 mostrarTareas();
+
+// Navegación y controles de vista
+const enlaces = document.querySelectorAll("nav a");
+function marcarSeccion() {
+  const seccion = location.hash || "#tareas";
+  enlaces.forEach(function (enlace) {
+    if (enlace.hash === seccion) enlace.setAttribute("aria-current", "location");
+    else enlace.removeAttribute("aria-current");
+  });
+}
+window.addEventListener("hashchange", marcarSeccion);
+marcarSeccion();
+
+const tema = document.querySelector("#tema");
+tema.addEventListener("click", function () {
+  const oscuro = document.body.classList.toggle("oscuro");
+  tema.textContent = oscuro ? "Modo claro" : "Modo oscuro";
+});
+
+const plegar = document.querySelector("#plegar");
+const panel = document.querySelector("#panel");
+plegar.addEventListener("click", function () {
+  panel.hidden = !panel.hidden;
+  plegar.textContent = panel.hidden ? "Mostrar" : "Ocultar";
+  plegar.setAttribute("aria-expanded", !panel.hidden);
+});
