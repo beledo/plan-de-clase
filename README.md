@@ -18,3 +18,9 @@ Una agenda para organizar entregas y consultar los próximos festivos nacionales
 | Texto | Arial, 16 px. |
 | GitHub | Pendiente de publicación |
 | Vercel | Pendiente de publicación |
+
+## Bocetos
+
+En móvil, la lista, el formulario y los festivos se apilan. En escritorio, el formulario queda a la derecha para poder ver la lista mientras se escribe.
+
+[Ver boceto móvil](assets/boceto-mobile.jpg) · [Ver boceto de escritorio](assets/boceto-escritorio.jpg)
